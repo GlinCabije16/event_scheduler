@@ -1,4 +1,9 @@
 {% extends "base.html" %}
+
+
+{% load static %}
+
+{% block title %}Event Details - {{ object.title }}{% endblock %}
 {% block content %}
 <div class="card shadow-sm p-4">
   <h2 class="fw-bold text-danger">{{ object.title }}</h2>
@@ -7,8 +12,6 @@
   <p>{{ object.description|linebreaks }}</p>
 
   <div class="mt-4 d-flex justify-content-between">
-    <a href="{% url 'scheduler:event_update' object.pk %}" class="btn btn-primary">Edit</a>
-    <a href="{% url 'scheduler:event_delete' object.pk %}" class="btn btn-danger">Delete</a>
     <a href="{% url 'scheduler:event_list' %}" class="btn btn-secondary">Back</a>
   </div>
 </div>
